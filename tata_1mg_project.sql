@@ -1,34 +1,35 @@
 use tata1mg_db;
-select * from orders limit 100;
-# total order , deliverd order , revenue , AVO 
-# total orders in october 2026:-
+
+-- 1. Order and Revenue Analysis
+
 select count(order_id) from orders
 where order_datetime >= '2026-10-01'and
 order_datetime < '2026-11-01' ;
 # 1800
 
-# order deliverd in october 2026 :-
+
 select count(order_status) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
 #1658 order deliverd sucessfully
 
-# total revenue in october 2026 where order status is deliverd :-
+
 select sum(order_value) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
 #1897452.05
 
-# AVO
+
 select avg(order_value) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
 #1129.701817
 
-# list the top 10 cities by number of order with each city's % share of all orders
+-- 2. City-wise Order Analysis
+	
 select * from orders;
 select * from customers;
 select * from cities;
@@ -49,7 +50,8 @@ order by shares desc
 limit 10
 ;
 
-# for ecah express city . find the % of express order delivered after 60 minutes.
+-- 3. Express Delivery Performance
+
 select * from cities;
 select * from orders;
 
@@ -68,7 +70,8 @@ from cte1
 group by city_name
 order by breach_pct desc;
 
-# compare fever and cold sales in sept 2026 with sept 2025 by region , with yoy growth %
+-- 4. Sales Growth Analysis
+
 select * from cities; select * from orders; select * from products; select * from customers; select * from order_items;
 
 with season as (select cities.region,
@@ -98,7 +101,8 @@ round(100*(sale_2026-sale_2025)/sale_2025,2) as yoy_pct
 from season 
 order by yoy_pct desc;
 
-#count fever-panel test bookings per city per week since aug 2026. flag weeks that jumped more than 50% over the previous week
+-- 5. Weekly Lab Booking Trends
+
 select * from lab_tests; select * from lab_bookings; select * from phlebotomists; select * from cities;
 with weekly as (
 select cities.city_name,
@@ -133,8 +137,8 @@ where bookings >=15
 and  (bookings-prev_week)/prev_week >0.5
 order by yr_wk,city_name;  
 
-# for sep-oct 2026 . list fever & cold products marked out of stock, with orders affected and units lost, by city.
-# hints:- show only combinations with 5 or more affected orders. 
+-- 6. Out-of-Stock Analysis
+ 
 select * from order_items; select * from products; select * from orders;
 
 select cities.city_name,
@@ -154,8 +158,8 @@ group by city_name,product_name
 having affected_order > 5
 order by affected_order desc;
 
-# Rank phlebotomists with in each city by completed collection .return ranks 1 to 3, including ties.
-# hint:- completed = collection_status collected
+-- 7. Phlebotomist Performance
+
 select * from phlebotomists;  select * from lab_bookings; select * from cities;
 	
 with perf as(select 
@@ -179,7 +183,8 @@ from ranked
 where rnk <=3
 order by city_name,rnk;
 
-# By category find item switched to a cheaper generic? The percentage switched  and total customer saving
+-- 8. Generic Medicine Substitution
+
 select * from products; select * from order_items;
 
 select 
