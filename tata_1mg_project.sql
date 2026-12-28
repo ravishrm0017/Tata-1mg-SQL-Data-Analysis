@@ -5,28 +5,28 @@ use tata1mg_db;
 select count(order_id) from orders
 where order_datetime >= '2026-10-01'and
 order_datetime < '2026-11-01' ;
-# 1800
+
 
 
 select count(order_status) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
-#1658 order deliverd sucessfully
+
 
 
 select sum(order_value) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
-#1897452.05
+
 
 
 select avg(order_value) from orders
 where order_datetime >= '2026-10-01'and 
 order_datetime < '2026-11-01' and
 order_status = "Delivered";
-#1129.701817
+
 
 -- 2. City-wise Order Analysis
 	
@@ -56,7 +56,7 @@ select * from cities;
 select * from orders;
 
 with cte1 as (select city_name,
-timestampdiff(minute,order_datetime,delivered_datetime)as minutes # here i used timestampdiff becouse i need to find how much time taken to delivered a order 
+timestampdiff(minute,order_datetime,delivered_datetime)as minutes 
 from cities
 join customers  
 using(city_id)
